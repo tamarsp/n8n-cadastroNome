@@ -1,0 +1,128 @@
+{
+  "name": "Primeiro - nome salvo",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Cadastro",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nome",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0c95faa8-4d04-4038-8185-6756a01ea17a",
+      "name": "On form submission",
+      "webhookId": "e27a5cec-32b5-43f4-b36a-5627e4ba24b5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa780062-0917-4a31-8845-ec37901e92ab",
+              "name": "Nome",
+              "value": "={{ $json.Nome }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c254f724-a7a7-403e-a75a-0ad3794c2a1d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:\\Users\\Tamar\\.n8n-files\\cadastros.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "15e2fe63-3510-42da-a02f-72093cac7357",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "067c3158-5f90-4bfd-98bb-e56da4bac434",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "668a2c2e-caaa-419e-80f7-ecb09274c883",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1071f5ec35eb28d25f417798ee78c3021938e1c5546e791bd4e473d4600abd13"
+  },
+  "nodeGroups": [],
+  "id": "O5mLxXnmQHoqd4O4",
+  "tags": []
+}
